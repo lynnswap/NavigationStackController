@@ -295,6 +295,27 @@ import Testing
 }
 
 @MainActor
+@Test func clearingForwardHistoryKeepsTheVisibleEditorFocused() throws {
+    _ = NSApplication.shared
+    let root = TestViewController()
+    let navigation = NavigationStackController(rootViewController: root)
+    let window = NSWindow(contentRect: root.view.bounds, styleMask: .borderless, backing: .buffered, defer: false)
+    window.contentViewController = navigation
+    defer { window.contentViewController = nil }
+    navigation.pushViewController(TestViewController(), animated: false)
+    navigation.goBack(animated: false)
+    let editor = NSTextView(frame: root.view.bounds)
+    root.view.addSubview(editor)
+    try #require(window.makeFirstResponder(editor))
+    try #require(window.firstResponder === editor)
+
+    navigation.setViewControllers([root], animated: false)
+
+    #expect(navigation.forwardViewControllers.isEmpty)
+    #expect(window.firstResponder === editor)
+}
+
+@MainActor
 @Test func animatedSetViewControllersKeepsOutgoingControllerContainedDuringWillShow() {
     let rootViewController = TestViewController()
     let outgoingViewController = TestViewController()
