@@ -677,6 +677,8 @@ extension NavigationStackController {
         }
 
         let contentView = viewController.view
+        // Replacing history can leave the same page visible. Detaching it would end editing.
+        guard unsafe contentView.superview !== containerView else { return }
         contentView.removeFromSuperview()
         contentView.frame = containerView.bounds
         contentView.autoresizingMask = [.width, .height]
