@@ -43,13 +43,15 @@ jobs:
       - name: Start the iOS Simulator before building
         timeout-minutes: 2
         run: |
-          runtime=$(xcrun simctl list runtimes --json | jq -er --arg major '27' '
+          device_type="com.apple.CoreSimulator.SimDeviceType.iPhone-17"
+          runtime=$(xcrun simctl list runtimes --json | jq -er --arg device "$device_type" --arg major '27' '
             .runtimes
             | map(select(.isAvailable and (.identifier | startswith("com.apple.CoreSimulator.SimRuntime.iOS-\($major)-"))))
+            | map(select(any(.supportedDeviceTypes[]; .identifier == $device)))
             | max_by(.version | split(".") | map(tonumber))
-            | .identifier // error("No available iOS \($major).x Simulator runtime")')
+            | .identifier // error("No available iOS \($major).x Simulator runtime supports \($device)")')
           echo "Testing with $runtime"
-          simulator_id="$(xcrun simctl create "NavigationStackController CI" com.apple.CoreSimulator.SimDeviceType.iPhone-17 "$runtime")"
+          simulator_id="$(xcrun simctl create "NavigationStackController CI" "$device_type" "$runtime")"
           echo "SIMULATOR_UDID=${simulator_id}" >> "$GITHUB_ENV"
           xcrun simctl boot "$simulator_id"
 
