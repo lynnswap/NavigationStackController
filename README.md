@@ -32,7 +32,7 @@ Use the controller as your window's root controller or inside another UIKit cont
 
 ## Documentation
 
-See the [DocC documentation](https://lynnswap.github.io/NavigationStackController/) for platform integration, API references, history behavior, and delegate callbacks.
+See the [DocC documentation](https://lynns-lab.github.io/NavigationStackController/) for platform integration, API references, history behavior, and delegate callbacks.
 
 ## Example app
 
