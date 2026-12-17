@@ -154,7 +154,7 @@ import Testing
     #expect(navigationController.topViewController === firstViewController)
     #expect(navigationController.visibleViewController === secondViewController)
 
-    try await Task.sleep(nanoseconds: 150_000_000)
+    try await waitForTopViewControllerToBecomeVisible(navigationController)
 
     #expect(navigationController.topViewController === firstViewController)
     #expect(navigationController.visibleViewController === firstViewController)
@@ -176,7 +176,7 @@ import Testing
     #expect(navigationController.topViewController === pushedViewController)
     #expect(navigationController.visibleViewController === rootViewController)
 
-    try await Task.sleep(nanoseconds: 150_000_000)
+    try await waitForTopViewControllerToBecomeVisible(navigationController)
 
     #expect(navigationController.topViewController === pushedViewController)
     #expect(navigationController.visibleViewController === pushedViewController)
@@ -1057,6 +1057,14 @@ private final class ReentrantNavigationDelegate: NavigationStackControllerDelega
 
     func navigationStackController(_ controller: NavigationStackController, willShow viewController: NSViewController, operation: NavigationStackOperation, animated: Bool) {
         onWillShow?(controller)
+    }
+}
+
+@MainActor
+private func waitForTopViewControllerToBecomeVisible(_ controller: NavigationStackController) async throws {
+    let deadline = ContinuousClock.now + .seconds(3)
+    while controller.visibleViewController !== controller.topViewController, ContinuousClock.now < deadline {
+        try await Task.sleep(for: .milliseconds(10))
     }
 }
 

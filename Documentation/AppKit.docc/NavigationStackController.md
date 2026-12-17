@@ -6,7 +6,7 @@ Navigate through a history of AppKit view controllers.
 
 `NavigationStackController` contains `NSViewController` pages and supports interactive trackpad navigation.
 
-Requires Swift 6.3 or later and macOS 15.4 or later. Use the controller and its delegate on the main actor.
+Requires Swift 6.4 or later and macOS 15.4 or later. Use the controller and its delegate on the main actor.
 
 Start with <doc:AppKitIntegration> to host the controller in your application.
 

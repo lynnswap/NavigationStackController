@@ -9,12 +9,12 @@ On iOS, it extends `UINavigationController` with retained forward history and ov
 
 ## Requirements
 
-- Swift 6.3+
+- Swift 6.4+
 - iOS 18.4+ or macOS 15.4+
 
 ## Installation
 
-Add [NavigationStackController](https://github.com/lynnswap/NavigationStackController) as a Swift package dependency in Xcode, then add the **NavigationStackController** product to your application target.
+Add [NavigationStackController](https://github.com/lynns-lab/NavigationStackController) as a Swift package dependency in Xcode, then add the **NavigationStackController** product to your application target.
 
 ## Quick start
 

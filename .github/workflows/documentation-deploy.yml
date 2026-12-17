@@ -15,14 +15,15 @@ concurrency:
 jobs:
   build:
     name: Build UIKit and AppKit documentation
-    if: github.ref == 'refs/heads/main'
-    runs-on: macos-26
+    if: github.repository_id == '1227075377' && github.repository_owner_id == '350999201' && github.ref == 'refs/heads/main'
+    runs-on: xcode-runnerkit-public
     permissions:
       contents: read
       pages: read
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
     steps:
+      - name: Verify Xcode 27.3 in the public VM
+        run: xcodebuild -version | grep -Fx 'Xcode 27.3'
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
