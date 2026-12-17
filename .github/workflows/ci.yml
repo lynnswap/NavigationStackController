@@ -21,80 +21,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  swift-63-tests:
-    name: Package Tests (macOS 26, Xcode 26.4.1, Swift 6.3)
-    runs-on: macos-26
+  package-tests:
+    name: Package and consumer tests (macOS and iOS, Xcode 27.3)
+    if: github.repository_id == '1227075377' && github.repository_owner_id == '350999201'
+    runs-on: xcode-runnerkit-public
     timeout-minutes: 60
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
     steps:
+      - name: Verify Xcode 27.3 in the public VM
+        run: xcodebuild -version | grep -Fx 'Xcode 27.3'
+
       - name: Check out repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Show Xcode environment
+      - name: Show Swift and SDK versions
         run: |
-          xcodebuild -version
-          swift --version
-          xcodebuild -showsdks
-
-      - name: Verify Swift 6.3
-        run: |
-          swift --version | grep -E '^Apple Swift version 6\.3([. ]|$)'
-
-      - name: Run Swift package tests
-        run: |
-          swift test
-
-  latest-macos-tests:
-    name: Package Tests (macOS and iOS, Latest Xcode)
-    runs-on: macos-26
-    timeout-minutes: 60
-    env:
-      XCODE_MAJOR: '26'
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-
-      - name: Resolve latest stable Xcode
-        run: |
-          xcode_app="$(ruby <<'RUBY'
-          xcode_major = ENV.fetch("XCODE_MAJOR")
-          candidates = Dir["/Applications/Xcode_#{xcode_major}*.app"].select { |path| File.directory?(path) }
-
-          def pre_release_xcode_path?(path)
-            labels = [path, File.realpath(path)].map { |candidate| File.basename(candidate).downcase }
-            labels.any? do |label|
-              label.match?(/beta|release[ _-]?candidate|(?:^|[_. -])rc(?:$|[_. -])/)
-            end
-          end
-
-          candidates = candidates.reject do |path|
-            pre_release_xcode_path?(path)
-          end
-
-          def version_components(path)
-            version = File.basename(path)[/Xcode_(\d+(?:\.\d+)*)/, 1]
-            version.to_s.split(".").map(&:to_i)
-          end
-
-          selected = candidates.max_by { |path| version_components(path) }
-          abort("No stable Xcode #{xcode_major} installation found") unless selected
-          puts selected
-          RUBY
-          )"
-          echo "DEVELOPER_DIR=${xcode_app}/Contents/Developer" >> "$GITHUB_ENV"
-          echo "Resolved Xcode: ${xcode_app}"
-
-      - name: Show Xcode environment
-        run: |
-          xcodebuild -version
           swift --version
           xcodebuild -showsdks
 
       - name: Start the iOS Simulator before building
         timeout-minutes: 2
         run: |
-          simulator_id="$(xcrun simctl create "NavigationStackController CI" com.apple.CoreSimulator.SimDeviceType.iPhone-17)"
+          simulator_id="$(xcrun simctl create "NavigationStackController CI" com.apple.CoreSimulator.SimDeviceType.iPhone-17 com.apple.CoreSimulator.SimRuntime.iOS-27-3)"
           echo "SIMULATOR_UDID=${simulator_id}" >> "$GITHUB_ENV"
           xcrun simctl boot "$simulator_id"
 

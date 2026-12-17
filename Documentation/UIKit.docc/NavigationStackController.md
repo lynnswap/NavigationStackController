@@ -6,7 +6,7 @@ Add back and forward history to a UIKit navigation controller.
 
 `NavigationStackController` subclasses `UINavigationController`, retaining forward pages and adding interactive overlapping transitions.
 
-Requires Swift 6.3 or later and iOS 18.4 or later. Use the controller and its delegate on the main actor.
+Requires Swift 6.4 or later and iOS 18.4 or later. Use the controller and its delegate on the main actor.
 
 > Warning: The UIKit implementation relies on undocumented APIs and runtime behavior, so extra care is needed before using it in App Store-bound projects.
 

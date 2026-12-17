@@ -10,7 +10,7 @@ Add back and forward navigation to native UIKit and AppKit applications.
 
 NavigationStackController provides a browser-style page history with interactive swipe transitions. Choose your platform to open its integration guides and API reference.
 
-The package requires Swift 6.3 or later.
+The package requires Swift 6.4 or later.
 
 ## Platforms
 
@@ -34,4 +34,4 @@ The package requires Swift 6.3 or later.
 
 ## Source and examples
 
-Find installation instructions and the native example application in the [GitHub repository](https://github.com/lynnswap/NavigationStackController).
+Find installation instructions and the native example application in the [GitHub repository](https://github.com/lynns-lab/NavigationStackController).

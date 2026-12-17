@@ -1,6 +1,6 @@
 # Contributing
 
-Use these commands to validate library changes, build the documentation, and run the native example. Select Xcode with Swift 6.3 or later before running them.
+Use these commands to validate library changes, build the documentation, and run the native example. Select Xcode with Swift 6.4 or later before running them.
 
 ## Tests
 
