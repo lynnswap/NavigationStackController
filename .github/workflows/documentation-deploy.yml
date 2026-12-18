@@ -57,7 +57,9 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ github.repository_id == '1227075377' && github.repository_owner_id == '350999201' &&
+          'xcode-runnerkit-public' || 'ubuntu-24.04' }}
     permissions:
       pages: write
       id-token: write
